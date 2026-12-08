@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import logo from '../assets/fidz-logo-branca.png';
+import logo from '../assets/fidz-logo-atual-branco.png';
 import { MenuIcon } from '../components/icons/Icons';
 import { Sidebar } from './Sidebar';
 import styles from './AffiliateShell.module.css';

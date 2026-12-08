@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import logo from '../assets/fidz-logo-branca.png';
+import logo from '../assets/fidz-logo-atual-branco.png';
 import { useAuth } from '../auth/AuthContext';
 import { useProfile } from '../data/queries';
 import { CloseIcon } from '../components/icons/Icons';
