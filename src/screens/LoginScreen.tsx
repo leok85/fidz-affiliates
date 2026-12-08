@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import logo from '../assets/fidz-logo-branca.png';
+import logo from '../assets/fidz-logo-atual-branco.png';
 import { useAuth } from '../auth/AuthContext';
 import { maskEmail } from '../utils/format';
 import { cx } from '../utils/cx';
