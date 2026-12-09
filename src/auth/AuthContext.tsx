@@ -60,8 +60,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // já tem conta (shouldCreateUser: false); o cadastro é pela página de cadastro de afiliados.
   async function sendCode(email: string) {
     setAuthError(null);
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-    return error ? authMessage(error.message) : null;
+    // O código só sai para quem tem conta neste painel (a função confere); para os outros logins da Fidz com o
+    // mesmo e-mail a resposta é igual e nada é enviado.
+    const { error } = await supabase.functions.invoke('panel-login-code', { body: { panel: 'affiliate', email } });
+    if (!error) return null;
+    const status = (error as { context?: Response }).context?.status;
+    if (status === 429) return 'Aguarde um minuto antes de pedir outro código.';
+    if (status === 400) return 'Confira o e-mail digitado.';
+    return 'Não foi possível enviar o código agora. Tente de novo em instantes.';
   }
 
   async function verifyCode(email: string, code: string) {
